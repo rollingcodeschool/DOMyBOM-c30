@@ -20,13 +20,13 @@ function ocultarTexto(){
     if(btnOcultar.textContent.includes('Ocultar')){
         div[23].classList.add('d-none')
         //modificar la estetica del boton
-        btnOcultar.textContent= 'Mostrar'
+        btnOcultar.innerHTML= '<i class="bi bi-eye"></i> Mostrar'
         btnOcultar.classList.replace('btn-danger','btn-success')
     }else{
         console.log('aqui estoy en el else')
         div[23].classList.remove('d-none')
          //modificar la estetica del boton
-        btnOcultar.textContent= 'Ocultar'
+        btnOcultar.innerHTML= '<i class="bi bi-eye-slash me-1"></i> Ocultar'
         btnOcultar.classList.replace('btn-success','btn-danger')
     }
     
