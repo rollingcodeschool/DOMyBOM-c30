@@ -13,3 +13,28 @@ function cambiarTexto(){
     parrafo.classList.add('text-info')
     // parrafo.className = 'fs-5 mb-0 text-info'
 }
+
+function ocultarTexto(){
+    const div = document.querySelectorAll('div')
+    
+    if(btnOcultar.textContent.includes('Ocultar')){
+        div[23].classList.add('d-none')
+        //modificar la estetica del boton
+        btnOcultar.textContent= 'Mostrar'
+        btnOcultar.classList.replace('btn-danger','btn-success')
+    }else{
+        console.log('aqui estoy en el else')
+        div[23].classList.remove('d-none')
+         //modificar la estetica del boton
+        btnOcultar.textContent= 'Ocultar'
+        btnOcultar.classList.replace('btn-success','btn-danger')
+    }
+    
+}
+
+const btnOcultar = document.querySelector('#btnOcultar')
+
+//agregar un manejador de eventos
+btnOcultar.addEventListener('click', ocultarTexto)
+//si llamamos a un function con parametros guardamos la fn dentro de un fn anonima.
+// btnOcultar.addEventListener('click', ()=> ocultarTexto('prueba'))
