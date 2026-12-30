@@ -99,3 +99,19 @@ formTarea.addEventListener('submit', (e)=>{
     }   
     
 })
+
+//setTimeout - setInterval
+
+setTimeout(()=>{
+    alert('Hola mundo 🌎')
+}, 3500)
+
+setTimeout(()=>{
+    console.log('prueba de timeout 🌎')
+}, 2000)
+
+const idInterval =  setInterval(()=>{
+    console.log('seInterval ⏰')
+}, 1500)
+
+console.log('Este es el id del intervalo:', idInterval)
