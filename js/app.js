@@ -47,21 +47,55 @@ btnEliminar.addEventListener('click', ()=>{
     btnEliminar.classList.add('disabled')
 })
 
+//primer forma para crear un nuevo NODO desde js
+
+// formTarea.addEventListener('submit', (e)=>{
+//     e.preventDefault()
+//     // console.log(e)
+
+
+//     //1- tomar el texto del input
+//     // const inputTarea = document.querySelector('#tarea') // aqui traigo todo el objeto input
+//     const tarea = document.querySelector('#tarea').value 
+//     console.log(tarea)
+
+//     //? agregar validaciones
+    
+//     //2- crear un li
+//     const li = document.createElement('li') // <li></li>
+//     li.textContent = tarea // <li>hola mundo</li>
+//     li.classList.add('list-group-item')// <li class='list-group-item'>hola mundo</li>
+    
+//     //3- agregar el li a su nodo padre ul
+//     const ul = document.querySelector('#listaTareas')
+//     console.log(ul)
+//     ul.appendChild(li)
+
+//     //4- reset formulario
+//     formTarea.reset()
+    
+// })
+
+//segunda forma para crear un NODO desde js y enviar al html
 formTarea.addEventListener('submit', (e)=>{
     e.preventDefault()
     // console.log(e)
+
+
     //1- tomar el texto del input
     // const inputTarea = document.querySelector('#tarea') // aqui traigo todo el objeto input
     const tarea = document.querySelector('#tarea').value 
     console.log(tarea)
 
-    //2- crear un li
-    const li = document.createElement('li') // <li></li>
-    li.textContent = tarea // <li>hola mundo</li>
-    li.classList.add('list-group-item')// <li class='list-group-item'>hola mundo</li>
+    //? agregar validaciones
+    const regExp = /^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ ]+$/
+    if(regExp.test(tarea)){
+        const ul = document.querySelector('#listaTareas')
+        ul.innerHTML += `<li class='list-group-item'>${tarea}</li>`
+        //4- reset formulario
+        formTarea.reset()
+    }else{
+        alert('Ingresaste valores invalidos, solo podes agregar caracteres de la a-z y 0-9')
+    }   
     
-    //3- agregar el li a su nodo padre ul
-    const ul = document.querySelector('#listaTareas')
-    console.log(ul)
-    ul.appendChild(li)
 })
