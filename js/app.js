@@ -33,8 +33,15 @@ function ocultarTexto(){
 }
 
 const btnOcultar = document.querySelector('#btnOcultar')
-
+const btnEliminar = document.getElementById('btnEliminar')
 //agregar un manejador de eventos
 btnOcultar.addEventListener('click', ocultarTexto)
 //si llamamos a un function con parametros guardamos la fn dentro de un fn anonima.
 // btnOcultar.addEventListener('click', ()=> ocultarTexto('prueba'))
+
+btnEliminar.addEventListener('click', ()=>{
+    const divEliminar = document.querySelector('.bg-danger-subtle')
+
+    divEliminar.remove()
+    btnEliminar.classList.add('disabled')
+})
