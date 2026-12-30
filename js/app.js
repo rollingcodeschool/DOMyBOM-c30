@@ -34,6 +34,7 @@ function ocultarTexto(){
 
 const btnOcultar = document.querySelector('#btnOcultar')
 const btnEliminar = document.getElementById('btnEliminar')
+const formTarea = document.querySelector('#formTarea')
 //agregar un manejador de eventos
 btnOcultar.addEventListener('click', ocultarTexto)
 //si llamamos a un function con parametros guardamos la fn dentro de un fn anonima.
@@ -44,4 +45,23 @@ btnEliminar.addEventListener('click', ()=>{
 
     divEliminar.remove()
     btnEliminar.classList.add('disabled')
+})
+
+formTarea.addEventListener('submit', (e)=>{
+    e.preventDefault()
+    // console.log(e)
+    //1- tomar el texto del input
+    // const inputTarea = document.querySelector('#tarea') // aqui traigo todo el objeto input
+    const tarea = document.querySelector('#tarea').value 
+    console.log(tarea)
+
+    //2- crear un li
+    const li = document.createElement('li') // <li></li>
+    li.textContent = tarea // <li>hola mundo</li>
+    li.classList.add('list-group-item')// <li class='list-group-item'>hola mundo</li>
+    
+    //3- agregar el li a su nodo padre ul
+    const ul = document.querySelector('#listaTareas')
+    console.log(ul)
+    ul.appendChild(li)
 })
